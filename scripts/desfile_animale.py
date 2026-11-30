@@ -29,12 +29,12 @@ for i, (a, b, f, s) in enumerate(PLAN):
     print(i, f, s, n)
 open(OUT + 'list.txt', 'w').write('\n'.join(lst) + '\n')
 T = PLAN[-1][1]
-# lettering pequeno no centro, 14,00–19,83 s, sem efeito (entra e sai seco)
-fc = ("[1:v]format=rgba,scale=520:-1,setpts=PTS+14.0/TB[l];"
-      "[0:v][l]overlay=(W-w)/2:(H-h)/2:enable='between(t,14.0,19.83)'[v];"
+# lettering pequeno no centro só nos primeiros 4,76 s (parte da estilista), sem efeito
+fc = ("[1:v]format=rgba,scale=520:-1,setpts=PTS[l];"
+      "[0:v][l]overlay=(W-w)/2:(H-h)/2:enable='between(t,0,4.76)'[v];"
       f"[2:a]atrim=0:{T},afade=t=out:st={T-1.2}:d=1.2,aresample=48000[a]")
 subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', OUT + 'list.txt',
-                '-loop', '1', '-t', '5.83', '-i', D + 'lettering_despertar.png', '-i', D + 'musica.mp4',
+                '-loop', '1', '-t', '4.76', '-i', D + 'lettering_despertar.png', '-i', D + 'musica.mp4',
                 '-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14',
                 '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart',
                 '-t', str(T), '/home/user/skill/out/Desfile_Animale35.mp4'], check=True)
