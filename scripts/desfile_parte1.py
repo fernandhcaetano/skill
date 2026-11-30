@@ -2,7 +2,7 @@
 import subprocess, os
 D = '/home/user/skill/raw/desfile/'; OUT = '/home/user/skill/out/desfile/'; os.makedirs(OUT, exist_ok=True)
 TONE = ("zscale=w=1080:h=1920:t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
-        "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=gamma=0.56:saturation=1.05:contrast=1.15,fps=30")
+        "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=gamma=0.70:saturation=0.60:contrast=0.97,fps=30")
 M0 = 5.25   # início da música; a batida forte (10,10 s) cai em 4,85 s
 PLAN = [
     (0.00, 1.95, 'IMG_6582', 0.50),  # ela 0: entrando

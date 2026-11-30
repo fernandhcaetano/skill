@@ -5,7 +5,7 @@ D = '/home/user/skill/raw/desfile/'
 OUT = '/home/user/skill/out/desfile/'
 os.makedirs(OUT, exist_ok=True)
 TONE = ("zscale=w=1080:h=1920:t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,"
-        "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=gamma=0.56:saturation=1.05:contrast=1.15,fps=30")
+        "zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=gamma=0.70:saturation=0.60:contrast=0.97,fps=30")
 # (início na timeline, fim na timeline, arquivo, início no arquivo)
 PLAN = [  # estilista em sequência linear (≤5 s), depois foco no desfile; só cortes secos
     (0.00, 1.42, 'IMG_6582', 0.50),   # ela 0: entrando
