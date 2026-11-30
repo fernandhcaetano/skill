@@ -18,9 +18,8 @@ PLAN = [
 ]
 RUN = [  # (batidas, arquivo, início, velocidade, zoom)  F=frente S=lado W=aberto — nunca 2 S seguidos
     (4, 'IMG_6577', 0.30, 1, 1),     # F laranja
-    (4, 'IMG_6564', 3.80, 1, 1),     # W panorâmica da passarela
     (4, 'IMG_6574', 1.30, 0.55, 1),  # F roxo — câmera lenta
-    (2, 'IMG_6566', 0.30, 1, 1),     # S
+    (8, 'IMG_6562', 2.60, 0.6, 1.3), # F modelo rosa na passarela — câmera lenta + aproximado
     (4, 'IMG_6575', 2.60, 1, 1),     # F
     (2, 'IMG_6578', 0.80, 1, 1.35),  # F jaqueta amarela — aproximado
     (2, 'IMG_6568', 1.20, 1, 1),     # S
@@ -32,6 +31,7 @@ RUN = [  # (batidas, arquivo, início, velocidade, zoom)  F=frente S=lado W=aber
     (2, 'IMG_6565', 6.00, 1, 1),     # S/W
     (2, 'IMG_6575', 6.80, 1, 1.35),  # F verde — aproximado
     (4, 'IMG_6577', 5.00, 1, 1),     # F laranja longo
+    (2, 'IMG_6566', 0.30, 1, 1),     # S rosa de lado (antes em 0:10, agora mais pro final)
     (2, 'IMG_6575', 10.80, 1, 1),    # F oliva
     (4, 'IMG_6569', 1.00, 1, 1),     # W fila
 ]
