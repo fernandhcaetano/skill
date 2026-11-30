@@ -16,22 +16,38 @@ PLAN = [
     (2.92, 3.90, 'ela1', 3.20),      # ela 1: abraço
     (3.90, t0,   'IMG_6581', 5.00),  # ela 2: indo embora
 ]
-RUN = [  # (nº de batidas, arquivo, início)
-    (4, 'IMG_6577', 0.30), (4, 'IMG_6574', 1.30), (2, 'IMG_6566', 0.30), (2, 'IMG_6568', 1.20),
-    (4, 'IMG_6575', 2.60), (2, 'IMG_6578', 0.80), (2, 'IMG_6566', 3.00), (4, 'IMG_6572', 0.80),
-    (2, 'IMG_6576', 2.00), (2, 'IMG_6575', 6.80), (4, 'IMG_6574', 4.40), (2, 'IMG_6568', 2.20),
-    (2, 'IMG_6575', 8.90), (4, 'IMG_6577', 5.00), (2, 'IMG_6565', 6.00), (2, 'IMG_6575', 10.80),
-    (4, 'IMG_6569', 1.00),
+RUN = [  # (batidas, arquivo, início, velocidade, zoom)  F=frente S=lado W=aberto — nunca 2 S seguidos
+    (4, 'IMG_6577', 0.30, 1, 1),     # F laranja
+    (4, 'IMG_6564', 3.80, 1, 1),     # W panorâmica da passarela
+    (4, 'IMG_6574', 1.30, 0.55, 1),  # F roxo — câmera lenta
+    (2, 'IMG_6566', 0.30, 1, 1),     # S
+    (4, 'IMG_6575', 2.60, 1, 1),     # F
+    (2, 'IMG_6578', 0.80, 1, 1.35),  # F jaqueta amarela — aproximado
+    (2, 'IMG_6568', 1.20, 1, 1),     # S
+    (4, 'IMG_6572', 0.80, 1, 1),     # F grupo
+    (2, 'IMG_6576', 2.00, 1, 1),     # F vermelho
+    (2, 'IMG_6566', 3.00, 1, 1),     # S
+    (4, 'IMG_6575', 8.90, 0.55, 1),  # F branco esvoaçante — câmera lenta
+    (2, 'IMG_6574', 4.40, 1, 1),     # F camisa branca
+    (2, 'IMG_6565', 6.00, 1, 1),     # S/W
+    (2, 'IMG_6575', 6.80, 1, 1.35),  # F verde — aproximado
+    (4, 'IMG_6577', 5.00, 1, 1),     # F laranja longo
+    (2, 'IMG_6575', 10.80, 1, 1),    # F oliva
+    (4, 'IMG_6569', 1.00, 1, 1),     # W fila
 ]
 k = 0
-for n, f, s in RUN:
-    PLAN.append((at(k), at(k + n), f, s)); k += n
+FX = {}
+for n, f, s, sp, z in RUN:
+    FX[len(PLAN)] = (sp, z); PLAN.append((at(k), at(k + n), f, s)); k += n
 FIM_INI = at(k); FIM_DUR = 5.0
 PLAN.append((FIM_INI, round(FIM_INI + FIM_DUR, 3), 'IMG_6570', 2.0))  # costas: desfoca e entra o lettering
 FPS = 30; lst = []
 for i, (a, b, f, s) in enumerate(PLAN):
     n = round(b * FPS) - round(a * FPS); o = f'{OUT}c_{i:02d}.mp4'
     vf = TONE
+    sp, z = FX.get(i, (1, 1))
+    if z != 1: vf = f"crop=iw/{z}:ih/{z}:(iw-ow)/2:(ih-oh)*0.55," + vf
+    if sp != 1: vf += f",setpts=PTS/{sp},minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
     if f == 'IMG_6570':  # desfoque entra em 0,6 s a partir de 1,2 s do plano
         vf = TONE + ",split[a][b];[b]boxblur=28:2,format=yuva420p,fade=t=in:st=1.2:d=0.6:alpha=1[bb];[a][bb]overlay,format=yuv420p"
     if not os.environ.get('SO_MONTAR') or i==int(os.environ.get('SO_SEG','-1')):
