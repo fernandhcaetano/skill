@@ -83,6 +83,10 @@ Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loud
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
 
 ## Aprendizados
+- **Look do dia dinâmico (04/12, sem fala, 3 tomadas no corredor)**: referência dele = jump cuts a cada ~0,35 s (25 cortes em
+  11 s), câmera fixa, corpo inteiro, SEM andar pra frente/trás e SEM zoom alternado (zoom fixo 1.15 em todos). Nada de pose com
+  braço levantado (mostra a barriga). Alternar as tomadas; achar poses com folha de contatos a 4 fps + diferença de quadros.
+  Saída muda (anullsrc) para ele pôr música no TikTok.
 - **Case microfone v2 → "ficou péssimo" (23/11)**: cortes no meio da fala ficaram secos e comeram sílabas porque o
   `snap` do montar.py move cada ponta até 0,12 s. Corte milimétrico = `"snap": 0` no corte.json + pontas escolhidas à mão na
   energia a 5 ms, mantendo a pausa natural antes do erro; poucos cortes (trechos longos e contínuos). Só cortar tropeço quando
