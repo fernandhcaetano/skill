@@ -87,7 +87,8 @@ Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal
   42 px, UMA linha (≤ 6 palavras, quebra em vírgula), branca com sombra; posição aprovada y_centro = 1400 (1230 ficou alto:
   "descer mais"). Palavras do whisper medium no vídeo FINAL + correcoes.json para marcas.
 - **Look do dia dinâmico (04/12, sem fala, 3 tomadas no corredor)**: referência dele = jump cuts a cada ~0,35 s (25 cortes em
-  11 s), câmera fixa, corpo inteiro, SEM andar pra frente/trás e SEM zoom alternado (zoom fixo 1.15 em todos). Nada de pose com
+  11 s), câmera fixa, corpo inteiro, SEM andar pra frente/trás e SEM zoom nenhum (zoom 1.0: o zoom 1.15 cortava o tênis — "precisa aparecer bem o tênis", 05/12); estrutura aprovada:
+  volta no começo → poses de ~0,75 s cortadas no movimento → close de detalhe (relógio/óculos) no fim, total 12–13 s. Nada de pose com
   braço levantado (mostra a barriga). Alternar as tomadas; achar poses com folha de contatos a 4 fps + diferença de quadros.
   Saída muda (anullsrc) para ele pôr música no TikTok.
 - **Case microfone v2 → "ficou péssimo" (23/11)**: cortes no meio da fala ficaram secos e comeram sílabas porque o
