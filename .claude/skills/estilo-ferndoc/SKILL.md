@@ -83,6 +83,9 @@ Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loud
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
 
 ## Aprendizados
+- **Legenda falada (05/12, review WePink)**: `scripts/ferndoc/legenda.py` — TikTok Sans REGULAR (Classic normal, não bold),
+  42 px, UMA linha (≤ 6 palavras, quebra em vírgula), branca com sombra; posição aprovada y_centro = 1400 (1230 ficou alto:
+  "descer mais"). Palavras do whisper medium no vídeo FINAL + correcoes.json para marcas.
 - **Look do dia dinâmico (04/12, sem fala, 3 tomadas no corredor)**: referência dele = jump cuts a cada ~0,35 s (25 cortes em
   11 s), câmera fixa, corpo inteiro, SEM andar pra frente/trás e SEM zoom alternado (zoom fixo 1.15 em todos). Nada de pose com
   braço levantado (mostra a barriga). Alternar as tomadas; achar poses com folha de contatos a 4 fps + diferença de quadros.
