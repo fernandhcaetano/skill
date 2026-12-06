@@ -83,6 +83,8 @@ Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loud
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
 
 ## Aprendizados
+- **Look jaqueta (06/12)**: a volta inteira do começo é lenta demais — cortar no meio (perto ~0,7 s → já lá atrás ~0,85 s).
+  Final: depois do close do acessório, VOLTAR pra trás (pode repetir trecho da volta) e fechar numa pose de corpo inteiro.
 - **Legenda falada (05/12, review WePink)**: `scripts/ferndoc/legenda.py` — TikTok Sans REGULAR (Classic normal, não bold),
   42 px, UMA linha (≤ 6 palavras, quebra em vírgula), branca com sombra; posição aprovada y_centro = 1400 (1230 ficou alto:
   "descer mais"). Palavras do whisper medium no vídeo FINAL + correcoes.json para marcas.
