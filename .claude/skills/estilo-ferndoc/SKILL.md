@@ -83,6 +83,9 @@ Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loud
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
 
 ## Aprendizados
+- **Review 3 perfumes WePink (10/12)**: abrir com o produto/caixa (não com reação de outra parte). Corte "meio estranho"
+  quando se parte pausa curta dentro da frase: só cortar pausa > 0,7 s; pontas 0,08 s antes / 0,2 s depois. Tropeço
+  ("ele é o… fica") cortado inteiro e testado no áudio antes.
 - **Doce Aquarella (09/12)**: corte começa JÁ na fala — no máx. 0,04 s antes da 1ª sílaba e ~0,15 s depois da última
   (0,18/0,22 deixava ele "calado e depois começa a falar"). Fotos/vídeos citados: `scripts/ferndoc/cards.py` (cartão menor,
   pop + clique, ~1 s; vídeo só 1,5 s), entre o queixo e a legenda (yc ~1100); texto de foto apagado com cv2.inpaint.
