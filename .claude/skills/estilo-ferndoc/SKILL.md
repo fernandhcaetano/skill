@@ -83,6 +83,7 @@ Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loud
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
 
 ## Aprendizados
+- **Finalização (11/12)**: NUNCA cortar o fechamento dele ("é isso… espero que…", "fui") — ele cobra.
 - **Review 3 perfumes WePink (10/12)**: abrir com o produto/caixa (não com reação de outra parte). Corte "meio estranho"
   quando se parte pausa curta dentro da frase: só cortar pausa > 0,7 s; pontas 0,08 s antes / 0,2 s depois. Tropeço
   ("ele é o… fica") cortado inteiro e testado no áudio antes.
