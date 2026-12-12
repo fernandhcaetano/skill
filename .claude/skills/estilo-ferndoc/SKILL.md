@@ -83,6 +83,9 @@ Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loud
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
 
 ## Aprendizados
+- **Sem vazio de fala (12/12)**: depois de montar, medir os silêncios do vídeo FINAL (energia) e não deixar pausa > ~0,4 s
+  entre frases (corte em pausa > 0,3 s, pontas 0,05/0,1); mordida/ação silenciosa sem fala também sai. Gancho só com a
+  frase de impacto uma vez ("Gente, é muito bom!").
 - **Sobreposição/B-roll (12/12)**: vídeos de sobreposição em tela cheia SEMPRE com volume 0 (só a voz dele);
   tonemap igual ao principal, 1,4 s cada no momento em que ele fala do lugar; preço/cardápio pode ir em super câmera lenta
   curta (0,45 s de origem → 1,8 s, minterpolate blend) pra não ficar mexendo. Gancho = reação ao produto repetida no começo.

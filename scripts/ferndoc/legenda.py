@@ -69,6 +69,13 @@ def parte(F):
         if all(L and caber(L) for L in Ls):
             return Ls
         n += 1
+        if n > len(F):   # não achou divisão equilibrada (cortes repetidos): uma palavra por bloco, sem travar
+            out, cur = [], []
+            for p in F:
+                if cur and not caber(cur + [p]):
+                    out.append(cur); cur = []
+                cur.append(p)
+            return out + ([cur] if cur else [])
 
 
 linhas = [L for F in frases(ws) for L in parte(F)]
