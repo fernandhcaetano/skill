@@ -83,6 +83,9 @@ Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loud
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
 
 ## Aprendizados
+- **Sobreposição/B-roll (12/12)**: vídeos de sobreposição em tela cheia SEMPRE com volume 0 (só a voz dele);
+  tonemap igual ao principal, 1,4 s cada no momento em que ele fala do lugar; preço/cardápio pode ir em super câmera lenta
+  curta (0,45 s de origem → 1,8 s, minterpolate blend) pra não ficar mexendo. Gancho = reação ao produto repetida no começo.
 - **Finalização (11/12)**: NUNCA cortar o fechamento dele ("é isso… espero que…", "fui") — ele cobra.
 - **Review 3 perfumes WePink (10/12)**: abrir com o produto/caixa (não com reação de outra parte). Corte "meio estranho"
   quando se parte pausa curta dentro da frase: só cortar pausa > 0,7 s; pontas 0,08 s antes / 0,2 s depois. Tropeço
