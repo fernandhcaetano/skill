@@ -1,6 +1,6 @@
 ---
 name: estilo-ferndoc
-description: "Estilo ferndoc" — edita os vídeos do TikTok PESSOAL do Fernando (@ferndoc), inclusive quando a gravação vem em várias partes (celular descarregou, várias tomadas). Decupagem completa antes de editar (repetições, melhor tomada, assuntos repetidos entre partes), cortes secos sem pausas de "pensando", zoom alternado, gancho grande só no começo (Archivo Black) e rótulos pequenos (Bricolage), tudo em branco. Use quando ele mandar vídeo(s) brutos para o TikTok pessoal / ferndoc.
+description: "Estilo ferndoc" — edita os vídeos do TikTok PESSOAL do Fernando (@ferndoc), inclusive quando a gravação vem em várias partes (celular descarregou, várias tomadas). Decupagem completa antes de editar (repetições, melhor tomada, assuntos repetidos entre partes), cortes secos sem pausas de "pensando", sem zoom na cara, gancho grande só no começo (Archivo Black) e rótulos pequenos (Bricolage), tudo em branco. Use quando ele mandar vídeo(s) brutos para o TikTok pessoal / ferndoc.
 ---
 
 # Estilo ferndoc (TikTok pessoal)
@@ -41,7 +41,7 @@ Formato do relatório: tabela curta "fica / sai / por quê" + duração estimada
 ## 2. Montar (só depois do OK)
 1. Escreva `raw/ferndoc/corte.json` com os trechos na ordem final (ajustes finos com `ini`/`fim` em segundos da fonte;
    use os tempos das palavras em `raw/ferndoc/chunks.json`). O script encaixa cada corte no ponto mais silencioso (±120 ms),
-   aplica micro-fades, tonemap HDR→SDR quando precisa e **alterna zoom 1.00/1.12** entre cortes da mesma parte (disfarça o jump cut).
+   aplica micro-fades, tonemap HDR→SDR quando precisa e **SEM zoom na cara** (14/12: "não ficar fazendo essas aproximações de cara" — todo corte com "zoom": 1.0, inclusive para esconder alguém no quadro: aí congelar o último quadro ou cortar antes).
 2. Rode sem lettering primeiro para gerar `raw/ferndoc/palavras_final.json` (palavras no tempo final) — ou calcule pelos trechos.
 3. Escreva `raw/ferndoc/lettering.json` (formato no topo de `lettering.py`) e rode:
    `python3 -I scripts/ferndoc/montar.py raw/ferndoc/corte.json out/ferndoc_vN.mp4 raw/ferndoc/parte1.mov ...`
