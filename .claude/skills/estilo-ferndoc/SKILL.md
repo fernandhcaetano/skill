@@ -41,7 +41,7 @@ Formato do relatório: tabela curta "fica / sai / por quê" + duração estimada
 ## 2. Montar (só depois do OK)
 1. Escreva `raw/ferndoc/corte.json` com os trechos na ordem final (ajustes finos com `ini`/`fim` em segundos da fonte;
    use os tempos das palavras em `raw/ferndoc/chunks.json`). O script encaixa cada corte no ponto mais silencioso (±120 ms),
-   aplica micro-fades, tonemap HDR→SDR quando precisa e **SEM zoom na cara** (14/12: "não ficar fazendo essas aproximações de cara" — todo corte com "zoom": 1.0, inclusive para esconder alguém no quadro: aí congelar o último quadro ou cortar antes).
+   aplica micro-fades, tonemap HDR→SDR quando precisa e **SEM zoom na cara** (14/12: "não ficar fazendo essas aproximações de cara" — todo corte com "zoom": 1.0, inclusive para esconder alguém no quadro: aí congelar o último quadro ou cortar antes). EXCEÇÃO (18/12, Shein): quando ele gravou LONGE (corpo inteiro pequeno), aproximar a parte toda com zoom fixo ~1.3 ("pode me aproximar … fiquei um pouco longe") — mesmo zoom em todos os cortes da parte, nunca alternando.
 2. Rode sem lettering primeiro para gerar `raw/ferndoc/palavras_final.json` (palavras no tempo final) — ou calcule pelos trechos.
 3. Escreva `raw/ferndoc/lettering.json` (formato no topo de `lettering.py`) e rode:
    `python3 -I scripts/ferndoc/montar.py raw/ferndoc/corte.json out/ferndoc_vN.mp4 raw/ferndoc/parte1.mov ...`
