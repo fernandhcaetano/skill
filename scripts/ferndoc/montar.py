@@ -262,7 +262,7 @@ if cfg.get("lettering"):
 VENC = (["-c:v", "libx265", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p10le", "-tag:v", "hvc1",
          "-x265-params", "colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited",
          "-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-colorspace", "bt2020nc"] if ORIGINAL else
-        ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-profile:v", "high",
+        ["-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("MONTAR_CRF", "18"), "-profile:v", "high",
          "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"])
 subprocess.run(["ffmpeg", "-v", "error", "-stats", "-y", *ins, *extra, "-filter_complex", ";".join(graph),
                 "-map", vout, "-map", "[a]", *VENC,
