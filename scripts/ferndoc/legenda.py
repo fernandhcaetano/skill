@@ -8,6 +8,9 @@ correcoes.json (opcional) = {"palavra errada": "certa", ...} aplicado palavra a 
 Quebra a linha quando: passaria da largura máxima, pausa > 0,4 s, ou a palavra anterior termina em . ? !
 Cada linha aparece no início da 1ª palavra e some no fim da última (+0,25 s, sem encostar na próxima).
 Estilo (05/12): branca, sombra suave, sem caixa; sem ponto final nem vírgula no fim da linha.
+Opcional (20/12, bolsas): LEG_YS=ys.json  -> lista com o y_centro de cada linha (mesma ordem de legenda_linhas.json),
+                                             ex.: legenda centralizada que desce quando o rosto está no meio.
+                          LEG_ROT=rot.json -> rótulos [{"t0","t1","txt","y","size"}] (TikTok Sans SemiBold), por cima.
 """
 import json
 import os
@@ -92,8 +95,13 @@ for k, L in enumerate(linhas):
 json.dump(itens, open("raw/ferndoc/legenda_linhas.json", "w"), ensure_ascii=False, indent=0)
 
 
-def render(txt):
-    f2 = ImageFont.truetype(FONT.path, SIZE * SS)
+YS = json.load(open(os.environ["LEG_YS"])) if os.environ.get("LEG_YS") else None
+ROT = json.load(open(os.environ["LEG_ROT"])) if os.environ.get("LEG_ROT") else []
+
+
+def render(txt, yc=None, size=None, fonte=None):
+    size = size or SIZE; yc = yc or YC
+    f2 = ImageFont.truetype(fonte or FONT.path, size * SS)
     a, d = f2.getmetrics(); pad = 16 * SS
     im = Image.new("RGBA", (int(f2.getlength(txt)) + pad * 2, a + d + pad * 2), (0, 0, 0, 0))
     ImageDraw.Draw(im).text((pad, pad), txt, font=f2, fill=(255, 255, 255, 255))
@@ -102,17 +110,24 @@ def render(txt):
     o = Image.new("RGBA", im.size, (0, 0, 0, 0)); o.alpha_composite(sh, (0, 2 * SS)); o.alpha_composite(im)
     o = o.resize((o.width // SS, o.height // SS), Image.LANCZOS)
     fr = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    fr.alpha_composite(o, ((W_ - o.width) // 2, YC - o.height // 2))
-    return fr.tobytes()
+    fr.alpha_composite(o, ((W_ - o.width) // 2, yc - o.height // 2))
+    return fr
 
 
 vazio = bytes(W_ * H_ * 4)
+SEMI = f"{ROOT}/fonts/TikTokSans-SemiBold.ttf"
 cache, out = {}, sys.stdout.buffer
 for fi in range(int(round(DUR * FPS))):
     t = fi / FPS
-    txt = next((x for a, b, x in itens if a <= t < b), None)
-    if txt is None:
+    k = next((k for k, (a, b, x) in enumerate(itens) if a <= t < b), None)
+    rs = [r for r in ROT if r["t0"] <= t < r["t1"]]
+    chave = (k, tuple(r["txt"] for r in rs))
+    if k is None and not rs:
         out.write(vazio); continue
-    if txt not in cache:
-        cache.clear(); cache[txt] = render(txt)
-    out.write(cache[txt])
+    if chave not in cache:
+        cache.clear()
+        fr = render(itens[k][2], YS[k] if YS else None) if k is not None else Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+        for r in rs:
+            fr.alpha_composite(render(r["txt"], r["y"], r.get("size", 64), SEMI))
+        cache[chave] = fr.tobytes()
+    out.write(cache[chave])
