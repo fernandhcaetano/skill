@@ -3,6 +3,7 @@
 Uso: python3 -I scripts/ferndoc/cards.py cards.json DURACAO | ffmpeg -f rawvideo -pix_fmt rgba -s 1080x1920 -r 30 -i - ...
 
 cards.json = [{"t": 3.0, "dur": 1.0, "img": "foto.png", "w": 560, "yc": 980},
+              {"t": 5.0, "dur": 3.0, "img": "sem_fundo.png", "recorte": true, "w": 960, "yc": 1100},  # PNG transparente
               {"t": 24.9, "dur": 1.5, "video": "clip.mp4", "crop": [x, y, w, h], "w": 560, "yc": 980}]
 Entrada: pop (escala 0,7 -> 1 com leve passada, 0,16 s); saída: encolhe e some (0,12 s). Cantos arredondados + sombra suave.
 O som de clique é colocado no montar/ffmpeg no mesmo "t" (public/sfx/ferndoc/clique/).
@@ -44,7 +45,17 @@ def frames_video(c):
 
 prep = []
 for c in cards:
-    if "img" in c:
+    if "img" in c and c.get("recorte"):
+        # PNG sem fundo (recorte): mantém a transparência, só uma sombra suave seguindo a silhueta
+        im = Image.open(c["img"]).convert("RGBA")
+        im = im.resize((c["w"], round(im.height * c["w"] / im.width)), Image.LANCZOS)
+        pad = 40
+        sh = Image.new("RGBA", (im.width + pad * 2, im.height + pad * 2), (0, 0, 0, 0))
+        a = Image.new("L", sh.size, 0); a.paste(im.getchannel("A").point(lambda v: int(v * .4)), (pad, pad + 8))
+        sh.putalpha(a.filter(ImageFilter.GaussianBlur(14)))
+        sh.alpha_composite(im, (pad, pad))
+        prep.append([sh])
+    elif "img" in c:
         im = Image.open(c["img"]).convert("RGB")
         im = im.resize((c["w"], round(im.height * c["w"] / im.width)), Image.LANCZOS)
         prep.append([arredonda(im)])
