@@ -60,10 +60,11 @@ def hdr(v):
 # Transição entre cortes: fundido curto (s) de imagem e som. Ele achou os cortes secos demais (09/11). 0 = corte seco.
 XF = float(cfg.get("transicao", 0))   # padrão: corte normal (ele NÃO quer fundido, 09/11)
 pieces, palavras, out_t, last_p, z = [], [], 0.0, None, 1.0
+CY = []   # "cy" por corte: altura do recorte do zoom (0 = topo, 0.4 = padrão). 0 evita cortar a cabeça quando ele chega perto
 for c in cfg["cortes"]:
     if "espaco" in c or "clipe" in c:   # inserções em tela cheia: não usam a fala nem o zoom alternado
         d = round(c["dur"] * FPS) / FPS
-        pieces.append(("ins", c, d, None)); out_t += d - XF; last_p = None; z = 1.0
+        pieces.append(("ins", c, d, None)); CY.append(0.4); out_t += d - XF; last_p = None; z = 1.0
         continue
     ch = chunks[c["id"]]; p = ch["parte"]
     s = snap(p, c["ini"]) if "ini" in c else max(0.0, ch["ini"] - PAD)
@@ -80,7 +81,7 @@ for c in cfg["cortes"]:
     for w in (w for k in chunks.values() if k["parte"] == p for w in k["palavras"]):
         if s - 0.05 <= (w["s"] + w["e"]) / 2 <= e + 0.05:
             palavras.append({"w": w["w"], "s": round(out_t + w["s"] - s, 2), "e": round(out_t + w["e"] - s, 2)})
-    pieces.append((p, s, e, z)); out_t += e - s - XF
+    pieces.append((p, s, e, z)); CY.append(c.get("cy", 0.4)); out_t += e - s - XF
 out_t += XF if pieces else 0
 
 json.dump(palavras, open("raw/ferndoc/palavras_final.json", "w"), ensure_ascii=False, indent=0)
@@ -97,6 +98,7 @@ ENC = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709
        "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-g", "1", "-c:a", "pcm_s16le"]
 TAG709 = "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
 for k, (p, s, e, z) in enumerate(pieces):
+    cy = CY[k]
     if p == "ins":
         c, d = s, e
         out = f"{SEG}/s{k:03d}.mov"
@@ -160,15 +162,15 @@ for k, (p, s, e, z) in enumerate(pieces):
     if ORIGINAL:
         # "cor": "original" = SEM NENHUMA conversão: mantém o HDR (HLG) do iPhone, 10 bits, igual à galeria.
         tag = f"{v}|{s:.3f}|{e:.3f}|{z}|original-hlg"
-        vf = (f"scale={W}:{H},crop=1080:1920:(iw-1080)/2:(ih-1920)*0.4,fps={FPS},format=yuv420p10le,setsar=1,"
+        vf = (f"scale={W}:{H},crop=1080:1920:(iw-1080)/2:(ih-1920)*{cy},fps={FPS},format=yuv420p10le,setsar=1,"
               "setparams=color_primaries=bt2020:color_trc=arib-std-b67:colorspace=bt2020nc:range=tv")
         enc = ["-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-colorspace", "bt2020nc",
                "-c:v", "libx264", "-preset", "fast", "-crf", "12", "-g", "1", "-pix_fmt", "yuv420p10le", "-profile:v", "high10"]
     else:
-        tag = f"{v}|{s:.3f}|{e:.3f}|{z}|{tm}|v709"
+        tag = f"{v}|{s:.3f}|{e:.3f}|{z}|{tm}|v709" + (f"|cy{cy}" if cy != 0.4 else "")
         # etiqueta de cor CERTA: sem isso o trecho herda "bt2020" do HDR e a junção reconverte as cores
         # (imagem lavada/pálida/amarelada — o bug das v1/v2).
-        vf = (f"{tm}scale={W}:{H},crop=1080:1920:(iw-1080)/2:(ih-1920)*0.4,fps={FPS},format=yuv420p,setsar=1,"
+        vf = (f"{tm}scale={W}:{H},crop=1080:1920:(iw-1080)/2:(ih-1920)*{cy},fps={FPS},format=yuv420p,setsar=1,"
               "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv")
         enc = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-g", "1"]
