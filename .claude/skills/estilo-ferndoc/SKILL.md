@@ -96,6 +96,7 @@ Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal
 - **Camisa Farm (22/12)**: quando ele está longe vestindo a roupa, NÃO deixar zoom o tempo todo: primeiro corpo inteiro
   (depois de vestir), aí aproximações CURTAS (1.3, ~3–5 s, 2–3 vezes no vídeo) e volta ao normal. Zoom com `"cy": 0` no
   corte (recorte ancorado no topo) para não cortar a cabeça quando ele chega perto. Grafia "Farm".
+- **Misci (23/12)**: a marca é escrita "Misci" (whisper ouve "Missy"; o saco da roupa mostra "misci"). Bota "da Pace".
 - **Shein camisa (18/12)**: grafia "boxy" (B-O-X-Y), não "box". Spoiler de 1,4 s no começo (ele já com o look, sem fala) foi pedido "só dessa vez".
 - **Doce Aquarella (09/12)**: corte começa JÁ na fala — no máx. 0,04 s antes da 1ª sílaba e ~0,15 s depois da última
   (0,18/0,22 deixava ele "calado e depois começa a falar"). Fotos/vídeos citados: `scripts/ferndoc/cards.py` (cartão menor,
