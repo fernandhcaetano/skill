@@ -98,6 +98,7 @@ Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal
   corte (recorte ancorado no topo) para não cortar a cabeça quando ele chega perto. Grafia "Farm".
 - **Misci (23/12)**: a marca é escrita "Misci" (whisper ouve "Missy"; o saco da roupa mostra "misci"). Bota "da Pace".
 - **Salomon (24/12)**: PNG sem fundo de produto BRANCO (ex.: Adidas Samba) — o rembg apaga partes brancas do produto (entre as listras, bico). Sempre preencher os buracos internos da máscara (binary_fill_holes + interior 100% opaco, cor da foto original) e conferir sobre fundo magenta. Na abertura com várias marcas: PNGs pequenos lado a lado aparecendo em sequência da esquerda p/ direita (cards.py "xc"), deixando espaço pro lettering que ele faz depois. Grafia "Salomon", "Onitsuka Tiger", "Gorpcore", "XT-6".
+- **Onigiri Gokei (24/12)**: grafia "Gokei" (adesivo da sacola). Quando outra pessoa (irmão) também prova, a parte dela entra DEPOIS da parte dele e ANTES da finalização dele. Fotos de outro projeto deixadas na pasta não entram no vídeo atual.
 - **Shein camisa (18/12)**: grafia "boxy" (B-O-X-Y), não "box". Spoiler de 1,4 s no começo (ele já com o look, sem fala) foi pedido "só dessa vez".
 - **Doce Aquarella (09/12)**: corte começa JÁ na fala — no máx. 0,04 s antes da 1ª sílaba e ~0,15 s depois da última
   (0,18/0,22 deixava ele "calado e depois começa a falar"). Fotos/vídeos citados: `scripts/ferndoc/cards.py` (cartão menor,
