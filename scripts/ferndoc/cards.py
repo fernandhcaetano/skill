@@ -4,6 +4,7 @@ Uso: python3 -I scripts/ferndoc/cards.py cards.json DURACAO | ffmpeg -f rawvideo
 
 cards.json = [{"t": 3.0, "dur": 1.0, "img": "foto.png", "w": 560, "yc": 980},
               {"t": 5.0, "dur": 3.0, "img": "sem_fundo.png", "recorte": true, "w": 960, "yc": 1100},  # PNG transparente
+              # "xc": centro horizontal do cartão (padrão 540, centro da tela) — p/ pôr vários lado a lado
               {"t": 24.9, "dur": 1.5, "video": "clip.mp4", "crop": [x, y, w, h], "w": 560, "yc": 980}]
 Entrada: pop (escala 0,7 -> 1 com leve passada, 0,16 s); saída: encolhe e some (0,12 s). Cantos arredondados + sombra suave.
 O som de clique é colocado no montar/ffmpeg no mesmo "t" (public/sfx/ferndoc/clique/).
@@ -89,7 +90,7 @@ for fi in range(int(round(DUR * FPS))):
                 im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.BICUBIC)
             if al < 1:
                 im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * al)))
-            fr = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-            fr.alpha_composite(im, ((W_ - im.width) // 2, c.get("yc", 980) - im.height // 2))
-            break
+            if fr is None:
+                fr = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+            fr.alpha_composite(im, (c.get("xc", W_ // 2) - im.width // 2, c.get("yc", 980) - im.height // 2))
     out.write(fr.tobytes() if fr else vazio)
