@@ -81,6 +81,7 @@ Estático: parede de **madeira clara** + **cortina preta** (foto em `estilo-pess
 ## 6. Revisar e entregar
 Quadros de conferência (gancho, cada rótulo, cortes com zoom), duração, loudness (`-af ebur128` → I ≈ −14 LUFS), sincronia labial nos cortes.
 Envie o vídeo + a lista do que foi cortado. Registre aqui ou em `estilo-pessoal.md` tudo que ele aprovar ou corrigir.
+SEMPRE mandar junto com cada vídeo entregue a legenda do post do TikTok (curta, sem emoji) + 5 hashtags (pedido 30/12).
 
 ## Aprendizados
 - **Sem vazio de fala (12/12)**: depois de montar, medir os silêncios do vídeo FINAL (energia) e não deixar pausa > ~0,4 s
